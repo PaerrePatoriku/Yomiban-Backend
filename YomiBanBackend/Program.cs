@@ -12,8 +12,8 @@ class Program
     
     static async Task Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
-        Console.WriteLine("Hello, World2!");
+        Console.WriteLine("Starting the backend service...");
+
         await Host.CreateDefaultBuilder(args)
             .ConfigureLogging(logging =>
             {

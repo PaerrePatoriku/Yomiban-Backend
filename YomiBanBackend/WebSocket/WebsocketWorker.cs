@@ -28,6 +28,16 @@ public class WebsocketWorker : BackgroundService
                 await _listener.ConnectTo(msg.value);
             if  (msg.type == ClientRpcMessageType.Disconnect)
                 await _listener.DisconnectAsync();
+            if (msg.type == ClientRpcMessageType.TestMode)
+            {
+                int i = 0;
+                while (true)
+                {
+                    i++;
+                    await _messageBus.WsIncomingWriter.WriteAsync($"Test ping message #{i}\n日本語で何かも出そう！");
+                    await Task.Delay(1000 * 10, stoppingToken);
+                }
+            }
         }
 
     }

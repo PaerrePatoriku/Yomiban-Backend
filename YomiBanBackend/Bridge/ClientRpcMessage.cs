@@ -8,6 +8,7 @@ public enum ClientRpcMessageType
 {
     Connect,
     Disconnect,
+    TestMode,
 }
 public class ClientRpcMessage
 {
